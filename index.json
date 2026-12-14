@@ -773,6 +773,35 @@
       ],
       "source": "https://github.com/mecattaf/medgemma-gufo-extension"
     },
+    "mimo_v26": {
+      "base_model": "MiMo-V2.6-Flash",
+      "description": "MiMo-V2.6-Flash on Strix Halo: every routed expert in GPU memory, one-token MTP drafting, images and tool calls",
+      "drafting": [
+        "mtp"
+      ],
+      "homepage": "https://github.com/felladrin/mimo-v26-gufo-extension",
+      "image_input": true,
+      "license": "MIT",
+      "maintainers": [
+        "@felladrin"
+      ],
+      "quantization": [
+        "BPW2.5"
+      ],
+      "releases": [
+        {
+          "api_version": ">= 0.3.76",
+          "digest": "sha256:a4c203142cab682359769aa0c96ccd22c6eafb47da625c1a66da409877843481",
+          "notes": "First registry release. Built and validated on Gufo 0.41.0 (extension API 0.3.76). It also builds and passes its CPU checks on Gufo 0.42.0 (API 0.3.92), but prefill measured 2.1 % slower there, so I serve it on 0.41.0.",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "c9c0460671406fce3d838a7972547869e01dbf7f",
+          "version": "0.1.0"
+        }
+      ],
+      "source": "https://github.com/felladrin/mimo-v26-gufo-extension"
+    },
     "minimax_m31": {
       "base_model": "MiniMax-M3.1-Flash",
       "description": "MiniMax-M3.1-Flash on Strix Halo: routed experts streamed from the SSD through a GPU cache, sparse attention, images and tool calls",
