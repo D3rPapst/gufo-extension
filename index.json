@@ -2082,6 +2082,35 @@
       ],
       "source": "https://github.com/D3rPapst/upscale-gufo-extension"
     },
+    "vibevoice_asr": {
+      "base_model": "VibeVoice-ASR",
+      "description": "Microsoft VibeVoice-ASR: one-pass speaker-attributed, timestamped transcription of recordings up to an hour, original BF16 weights with native HIP, AOTriton attention and an exact DFlash2 draft on Strix Halo",
+      "drafting": [
+        "dflash2"
+      ],
+      "homepage": "https://github.com/mecattaf/vibevoice-asr-gufo-extension",
+      "image_input": false,
+      "license": "MIT AND Apache-2.0",
+      "maintainers": [
+        "@mecattaf"
+      ],
+      "quantization": [
+        "BF16"
+      ],
+      "releases": [
+        {
+          "api_version": ">= 0.3.110, < 0.3.118",
+          "digest": "sha256:1c5be388ba93060eda19c410d72e1e4099b1400c693d51788e7873bea57bde7f",
+          "notes": "HIP and AOTriton 0.14.50 with gfx115x images. The experimental Qwen tokenizer limits compatibility to APIs 0.3.110 through 0.3.117. Gufo with #2147 returns HTTP 400 for invalid prompt or language hints. The optional community DFlash2 model downloads by default and requires --vibevoice-draft to run. Utterance times only. Some events have no speaker.",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "bd2558b8926f9a58266346906983ff674f7008be",
+          "version": "0.1.4"
+        }
+      ],
+      "source": "https://github.com/mecattaf/vibevoice-asr-gufo-extension"
+    },
     "voxcpm": {
       "base_model": "VoxCPM2",
       "description": "OpenBMB VoxCPM2 on Strix Halo: multilingual 48 kHz speech synthesis with voice design and voice cloning",
