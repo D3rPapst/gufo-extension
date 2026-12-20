@@ -1722,7 +1722,7 @@
     },
     "qwen3_reranker_4b": {
       "base_model": "Qwen3-Reranker-4B",
-      "description": "Qwen3-Reranker-4B yes/no cross-encoder for gufo serve rerank on gfx1151: 2.43x-2.59x over llama.cpp with FP32-parity ranking, 2,680-2,841 tokens/s at 1-8 streams",
+      "description": "Qwen3-Reranker-4B yes/no cross-encoder for gufo serve rerank on gfx1151: self-contained kernels, FP32-parity ranking, 2,675-2,842 tokens/s at 1-8 streams, 2.43x-2.59x over llama.cpp b13171",
       "drafting": [],
       "homepage": "https://github.com/alextaujenis-ai/qwen3-reranker-4b-gufo",
       "image_input": false,
@@ -1734,6 +1734,17 @@
         "BF16"
       ],
       "releases": [
+        {
+          "api_version": ">= 0.3.111",
+          "benchmarks": "docs/benchmarks.json",
+          "digest": "sha256:f8626b87789eb725cecb43cadcc338ab380ff9fb4e6150d2f08a83045deb542a",
+          "notes": "Docs/data correction on the v0.4.0 tree: code bytes identical to 0.4.0 (src/ and tests/ unchanged byte-for-byte; the diff is documentation, the benchmarks record, and the version field), so this release replaces 0.4.0 in the registry rather than joining it. The benchmarks record now cites the published release v0.4.0 as the measured revision; the numbers are unchanged from that measurement on stock Gufo v0.43.0 on gfx1151: 2674.9 / 2704.1 / 2805.2 / 2842.4 prompt tokens/s at 1 / 2 / 4 / 8 streams, warmed hipBLASLt plan cache, median of 3 repeats x 2 sweeps, rank order identical and top_k_agreement 1.0 in every cell, FP32 golden parity PASS on both bands, zero rank flips, Spearman 1.0000, 2.43x-2.59x over the frozen llama.cpp b13171 baseline. Linux and gfx1151 only. Weights: bf16 safetensors under Apache-2.0, fetched by gufo model install, not bundled.",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "82cb113fa5c1cc871591e153d841ede18fcd3654",
+          "version": "0.4.1"
+        },
         {
           "api_version": ">= 0.3.92, < 0.3.93",
           "digest": "sha256:6817169fb731c5e5c201d84b96d5cf6fd8f7031ae0e4ba018890471dd9da39c0",
