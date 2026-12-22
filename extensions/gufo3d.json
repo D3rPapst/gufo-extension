@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "name": "gufo3d",
-  "description": "Image to 3D on Strix Halo with HIP: TripoSG, TRELLIS.2 and Hunyuan3D-2.1 (shape) plus the Hi3D and Direct3D-V3 mesh refiners as object_generation providers, with a print step (watertight STL/GLB)",
+  "description": "Image to 3D on Strix Halo with HIP: TripoSG, TRELLIS.2, Hunyuan3D-2.1 (shape and paint) and Hunyuan3D-2mv plus the Hi3D and Direct3D-V3 mesh refiners and UniRig rigging as object_generation providers, with a print step (watertight STL/GLB)",
   "homepage": "https://github.com/D3rPapst/3d-gufo-extension",
   "license": "MIT",
   "maintainers": [
     "@D3rPapst"
   ],
   "source": "https://github.com/D3rPapst/3d-gufo-extension",
-  "base_model": "TripoSG, TRELLIS.2, Hunyuan3D-2.1, Hi3D, Direct3D-V3",
+  "base_model": "TripoSG, TRELLIS.2, Hunyuan3D-2.1, Hunyuan3D-2mv, Hi3D, Direct3D-V3, UniRig",
   "labs": ["VAST", "Microsoft", "Tencent"],
   "quantization": ["BF16", "FP32"],
   "drafting": [],
@@ -17,10 +17,25 @@
     "triposg": "studio",
     "trellis2": "studio",
     "hunyuan3d-2.1": "studio",
+    "hunyuan3d-2mv": "studio",
+    "hunyuan3d-2mv-turbo": "studio",
     "hi3d": "studio",
-    "direct3d-v3": "studio"
+    "direct3d-v3": "studio",
+    "unirig": "studio",
+    "hunyuan3d-2.1-paint": "studio"
   },
   "releases": [
+    {
+      "version": "0.4.0",
+      "revision": "e8a588c1ef7207910434ea112aa2755fc55fe780",
+      "digest": "sha256:f337b25dd981ded673de14ca80ae45e1cbcd1ecf1f3fe0662f73bb1411792682",
+      "api_version": ">= 0.3.82",
+      "platforms": [
+        "windows"
+      ],
+      "notes": "TripoSG: resolution 1024 by default, 1536 and 2048 new, local surface level, blob guard and floater removal (test figure at 1024: 1 connected part). TRELLIS.2: narrow-band remesh before decimation, texture sampled on the raw decoder surface, metallic_scale. New providers hunyuan3d_mv (Hunyuan3D-2mv, 1-4 named views; 186 s for three views at 512 on gfx1151 / Windows), unirig and hy3dpaint (Hunyuan3D-2.1 Paint). Weights are not bundled; the Hunyuan licences do not apply in the EU, UK and South Korea.",
+      "benchmarks": "docs/benchmarks/triposg/benchmarks.json"
+    },
     {
       "version": "0.3.0",
       "revision": "ff0b192d447e499a7d173af12b8be94c282f257f",
