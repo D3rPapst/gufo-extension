@@ -1,60 +1,48 @@
 {
   "schema": 1,
   "name": "gufo3d",
-  "description": "Image to 3D on Strix Halo with HIP: TripoSG, TRELLIS.2, Hunyuan3D-2.1 (shape and paint) and Hunyuan3D-2mv plus the Hi3D and Direct3D-V3 mesh refiners and UniRig rigging as object_generation providers, with a print step (watertight STL/GLB)",
+  "description": "Image to 3D on Strix Halo with HIP: TripoSG and TRELLIS.2 plus the Hi3D and Direct3D-V3 mesh refiners and UniRig rigging as object_generation providers, with a print step (watertight STL/GLB). The Hi3D port (provider hi3d only) is licensed under the Hi3D Open License Agreement 1.0, not MIT",
   "homepage": "https://github.com/D3rPapst/3d-gufo-extension",
-  "license": "MIT",
+  "license": "MIT AND Apache-2.0 AND BSD-3-Clause AND LicenseRef-Hi3D-Open-License-1.0",
   "maintainers": [
     "@D3rPapst"
   ],
   "source": "https://github.com/D3rPapst/3d-gufo-extension",
-  "base_model": "TripoSG, TRELLIS.2, Hunyuan3D-2.1, Hunyuan3D-2mv, Hi3D, Direct3D-V3, UniRig",
-  "labs": ["VAST", "Microsoft", "Tencent"],
-  "quantization": ["BF16", "FP32"],
+  "base_model": "TripoSG, TRELLIS.2, Hi3D, Direct3D-V3, UniRig",
+  "labs": [
+    "VAST",
+    "Microsoft"
+  ],
+  "quantization": [
+    "BF16",
+    "FP32"
+  ],
   "drafting": [],
   "image_input": true,
   "classes": {
     "triposg": "studio",
     "trellis2": "studio",
-    "hunyuan3d-2.1": "studio",
-    "hunyuan3d-2mv": "studio",
-    "hunyuan3d-2mv-turbo": "studio",
     "hi3d": "studio",
     "direct3d-v3": "studio",
-    "unirig": "studio",
-    "hunyuan3d-2.1-paint": "studio"
+    "unirig": "studio"
   },
   "releases": [
     {
       "version": "0.4.0",
-      "revision": "e8a588c1ef7207910434ea112aa2755fc55fe780",
-      "digest": "sha256:f337b25dd981ded673de14ca80ae45e1cbcd1ecf1f3fe0662f73bb1411792682",
+      "revision": "83718ba55be33e78f2eda447a7ca47d60c4452dc",
+      "digest": "sha256:281827435e797144d4797d90364fce39c66a9888f6c51ecb50a5735bd24392ca",
       "api_version": ">= 0.3.82",
       "platforms": [
         "windows"
       ],
-      "notes": "TripoSG: resolution 1024 by default, 1536 and 2048 new, local surface level, blob guard and floater removal (test figure at 1024: 1 connected part). TRELLIS.2: narrow-band remesh before decimation, texture sampled on the raw decoder surface, metallic_scale. New providers hunyuan3d_mv (Hunyuan3D-2mv, 1-4 named views; 186 s for three views at 512 on gfx1151 / Windows), unirig and hy3dpaint (Hunyuan3D-2.1 Paint). Weights are not bundled; the Hunyuan licences do not apply in the EU, UK and South Korea.",
-      "benchmarks": "docs/benchmarks/triposg/benchmarks.json"
-    },
-    {
-      "version": "0.3.0",
-      "revision": "ff0b192d447e499a7d173af12b8be94c282f257f",
-      "digest": "sha256:7bc1540198a73fc141868c470e4d6fc75a36a3989d1af4e5124bc7de29b0add8",
-      "api_version": ">= 0.3.82",
-      "platforms": [
-        "windows"
-      ],
-      "notes": "Adds the Direct3D-V3-1.1 mesh refiner as provider direct3d (model direct3d-v3): coarse GLB as gufo.mesh plus the same image, cascade 512 / 1024 / 1536, options steps, guidance, gufo.max_tokens, gufo.max_faces; reads the official safetensors, image encoder DINOv3 ViT-H+/16 (gated, DINOv3 License; server option --direct3d-image-encoder). Parity with the original code on the GPU (whole 512 stage F-score@0.005 1.0). Through the provider route on gfx1151 / Windows a 1024 job took 223 s; 1536 took 590 s in the GPU test program. The other four providers are unchanged from 0.2.0. Weights are not bundled."
-    },
-    {
-      "version": "0.2.0",
-      "revision": "f1f2b220284b4aeb669a4900f626fccb1006590a",
-      "digest": "sha256:b1fb37a2f7f82afa819506e343883d982f1426b0bf3b34d6354097c90ed02780",
-      "api_version": ">= 0.3.82",
-      "platforms": [
-        "windows"
-      ],
-      "notes": "Providers of the experimental object_generation capability (gufo serve object-generation, POST /v1/3d/generations, gufo-org/gufo#1832): triposg, trellis2 (1-4 views, optional texture flow via --trellis2-texture), hunyuan3d (model ID hunyuan3d-2.1) and hi3d (refines a coarse GLB passed as gufo.mesh); gufo.print_ready or response_format stl returns the print step's watertight body in millimetres. Converted weights store matrices as BF16 and the rest as FP32; Hi3D reads the official files. The CPU part (25 model tests, provider request checks, probes, print step) builds and passes against upstream Gufo main without weights. GPU through the new route (gfx1151, Windows): TripoSG, TRELLIS.2 (model and print GLB) and Hunyuan3D-2.1 bit-identical to 0.1.0, Hi3D the same form (F-score@0.005 0.9998). Weights are not bundled; the Hunyuan3D-2.1 licence does not apply in the EU, UK and South Korea. Replaces the unreleased 0.1.0 library-kind entry."
+      "notes": "First listed release of the core package: providers triposg, trellis2, hi3d, direct3d and unirig. The ports of Tencent's Hunyuan3D sources are no longer part of this package. Only the hi3d provider uses src/models/hi3d, which is under the Hi3D Open License Agreement 1.0 (distribution conditions of section 4, \"Powered by Hi3D 1.0\" for commercial products, separate licence above 200,000 monthly active users or USD 1,000,000 monthly revenue); the DINOv3 encoder ports follow DINOv3ViTModel of Hugging Face Transformers (Apache-2.0), the DINOv3 License applies to the weights, which are not bundled. TripoSG: resolution 1024 by default, 1536 and 2048 new, local surface level, blob guard and removal of loose parts. TRELLIS.2: narrow-band remesh before decimation, texture sampled on the raw decoder surface, metallic_scale. New provider unirig (rigging). The GLB readers check every index, size and offset taken from a request mesh. Benchmarks: one default request per test object (three procedural objects) on gfx1151 / Windows; mean wall time triposg 336 s, trellis2 56 s, hi3d 298 s and direct3d-v3 302 s (two objects each, the third did not finish within the time limit), unirig 18 s; loading time not measured. Weights are not bundled.",
+      "benchmarks": [
+        "docs/benchmarks/triposg/benchmarks.json",
+        "docs/benchmarks/trellis2/benchmarks.json",
+        "docs/benchmarks/hi3d/benchmarks.json",
+        "docs/benchmarks/direct3d-v3/benchmarks.json",
+        "docs/benchmarks/unirig/benchmarks.json"
+      ]
     }
   ]
 }
